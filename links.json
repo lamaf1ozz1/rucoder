@@ -47,6 +47,22 @@
     }
   ],
   "links": [
+     {
+      "name": "Probiv",
+      "url": "https://probiv.dev/",
+      "cat": "forums",
+      "lang": "RU",
+      "desc": "Один из крупнейших ру-дакрфорумов по заработку в интернете, OSINT разведке и не только",
+      "added": "2026-12-03"
+    },
+    {
+      "name": "drkMoney",
+      "url": "https://darkmoney.uk/",
+      "cat": "forums",
+      "lang": "RU",
+      "desc": "Один из крупнейших ру-дакрфорумов по заработку в интернете, покупки разных услуг/софтов",
+      "added": "2026-12-03"
+    },
     {
       "name": "Хабр · Информационная безопасность",
       "url": "https://habr.com/ru/hubs/infosecurity/",
@@ -72,11 +88,19 @@
       "added": "2026-12-03"
     },
     {
-      "name": "r/AskNetsec",
-      "url": "https://www.reddit.com/r/AskNetsec/",
+      "name": "2crd.ru (ex. CrdClub)",
+      "url": "https://2crd.ru/",
       "cat": "forums",
-      "lang": "EN",
-      "desc": "Задай вопрос про безопасность — ответят специалисты.",
+      "lang": "EN/RU",
+      "desc": "Один из лучших форумов по кардингу и не только. Проверен временем",
+      "added": "2026-12-03"
+    },
+    {
+      "name": "4pda",
+      "url": "https://4pda.to/forum/index.php",
+      "cat": "forums",
+      "lang": "RU",
+      "desc": "Проверенный форум специалистов в веб сфере и не только.",
       "added": "2026-12-03"
     },
     {
