@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ruc0der by SYNDICATE</title>
+<meta name="description" content="ruc0der — каталог проверенных ресурсов по хакингу, OSINT, анонимности и защите от мошенников от SYNDICATE TEAM.">
+<meta name="theme-color" content="#0a0c0a">
+<meta property="og:title" content="ruc0der by SYNDICATE">
+<meta property="og:description" content="Каталог проверенных ресурсов: хакинг, CTF, OSINT, анонимность, антискам.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0c0a'/><path d='M7 9l7 7-7 7' stroke='%23a6e3a0' stroke-width='3' fill='none'/><rect x='17' y='20' width='9' height='4' fill='%23f4eedd'/></svg>">
+<style>
+:root{
+  --bg:#0a0c0a; --panel:#0c0f0c; --panel-hi:#101510;
+  --g:#a6e3a0;                 /* мятный зелёный из постов */
+  --g-mid:rgba(166,227,160,.55);
+  --g-dim:rgba(166,227,160,.28);
+  --g-faint:rgba(166,227,160,.12);
+  --text:#f4eedd;              /* кремовый */
+  --muted:#a9b4a5; --faint:#66725f; --red:#ff6b5e;
+  --c:16px;                    /* размер среза угла */
+  --head:"Russo One","Arial Black",sans-serif;
+  --cond:"Oswald","Arial Narrow",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background-color:var(--bg);
+  /* пунктирная сетка как на фоне постов */
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M0 .5H26M.5 0V26' stroke='%23a6e3a0' stroke-opacity='.075' stroke-dasharray='2 2'/%3E%3C/svg%3E");
+  color:var(--text);font-family:var(--mono);font-size:15px;line-height:1.6;
+  min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+/* зерно + виньетка — как «напечатанная» картинка */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:49;
+  background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%)}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--g);color:var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+
+/* ---------- формы рамок ---------- */
+/* все 4 угла срезаны — большие баннеры */
+.shape-all{clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+/* срезаны правый-верхний и левый-нижний — карточки как «СТАНДАРТ • 200 USDT» */
+.shape-2{clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)))}
+.frame{position:relative;padding:1.5px;background:var(--g)}
+.frame.mid{background:var(--g-mid)} .frame.dim{background:var(--g-dim)}
+.frame>.in{position:relative;background:var(--panel);height:100%}
+.frame.shape-all>.in{clip-path:inherit} .frame.shape-2>.in{clip-path:inherit}
+
+/* чёрточки в углах внутри больших рамок */
+.ticks>i{position:absolute;width:20px;height:2px;background:var(--g)}
+.ticks>i:nth-child(1){top:26px;left:34px}.ticks>i:nth-child(2){top:26px;right:34px}
+.ticks>i:nth-child(3){bottom:26px;left:34px}.ticks>i:nth-child(4){bottom:26px;right:34px}
+
+.label{font-size:13px;letter-spacing:.2em;color:var(--g);text-transform:uppercase;display:flex;align-items:center;gap:18px;font-weight:500}
+.label::after{content:"";height:1.5px;background:var(--g);flex:1;max-width:440px;opacity:.9}
+.label.short::after{max-width:none;background:var(--g-dim)}
+.bar{display:inline-block;width:.26em;height:.86em;background:var(--g);margin-left:.14em;vertical-align:-.02em;animation:blink 1.15s steps(1) infinite}
+.blk{display:inline-block;width:.6em;height:1.05em;background:var(--g);vertical-align:-.2em;margin-left:.2em;animation:blink 1.15s steps(1) infinite}
+@keyframes blink{55%{opacity:0}}
+.prompt{color:var(--text);letter-spacing:.06em}
+.prompt::before{content:">";color:var(--g);margin-right:.7em;font-weight:700}
+
+/* ---------- кнопки ---------- */
+.btn{--c:9px;display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+  padding:13px 20px;background:var(--g);color:#0a0c0a;border:0;cursor:pointer;transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn-o{--c:9px;display:inline-flex;padding:1.5px;background:var(--g);transition:transform .15s}
+.btn-o span{display:block;background:var(--bg);color:var(--g);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:11.5px 20px;clip-path:inherit;transition:background .15s,color .15s}
+.btn-o:hover{transform:translateY(-1px)} .btn-o:hover span{background:var(--g);color:var(--bg)}
+
+/* ---------- верхняя строка ---------- */
+.sysbar{display:flex;justify-content:space-between;gap:16px;font-size:11px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;padding:10px 0;border-bottom:1px dashed var(--g-faint)}
+.sysbar b{color:var(--g);font-weight:500}
+.sysbar .live::before{content:"";display:inline-block;width:7px;height:7px;background:var(--g);margin-right:8px;box-shadow:0 0 8px var(--g);animation:blink 2s steps(1) infinite}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:12px}
+.logo{font-family:var(--head);font-size:22px;letter-spacing:.01em;display:flex;align-items:baseline;gap:10px}
+.logo b{color:var(--g);font-weight:400}
+.logo small{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.2em}
+.nav{display:flex;gap:22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--g)}
+
+/* ---------- hero ---------- */
+.hero{margin:14px 0 28px}
+.hero>.in{padding:62px 64px 56px}
+.hero h1{font-family:var(--head);font-weight:400;font-size:clamp(58px,11.5vw,138px);line-height:.92;letter-spacing:.005em;margin:26px 0 14px;text-shadow:0 0 1px rgba(244,238,221,.4)}
+.hero h1 .o{color:var(--g)}
+.hero .sub{font-family:var(--cond);font-weight:600;font-size:clamp(20px,2.6vw,30px);text-transform:uppercase;letter-spacing:.02em;color:var(--muted)}
+.hero .sub b{color:var(--text);font-weight:600}
+.quote{max-width:600px;margin:26px 0 30px;color:var(--text);opacity:.88;border-left:3px solid var(--g);padding:2px 0 2px 16px;letter-spacing:.03em}
+.pill{--c:14px;display:inline-block;margin-bottom:28px}
+.pill .in{white-space:nowrap;padding:12px 26px;font-family:var(--cond);font-weight:700;font-size:clamp(20px,2.6vw,28px);letter-spacing:.03em;text-transform:uppercase;background:var(--bg)}
+.pill .in em{font-style:normal;color:var(--g);margin:0 .4em}
+.hero .actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.deco{position:absolute;right:44px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:22px;align-items:center}
+.deco i{width:24px;height:24px;border:2.5px solid var(--g);display:block}
+.deco i.f{background:var(--g)}
+.deco svg{width:24px;height:24px}
+
+/* ---------- статистика ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:34px}
+.stat{--c:12px}
+.stat .in{padding:16px 20px 14px}
+.stat .k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--g)}
+.stat .rule{height:1px;background:var(--g-dim);margin:10px 0 8px}
+.stat .n{font-family:var(--cond);font-weight:700;font-size:34px;line-height:1.05;letter-spacing:.01em}
+.stat .n.sm{font-size:22px;padding:6px 0 5px}
+
+/* ---------- панель поиска ---------- */
+.toolbar{position:sticky;top:0;z-index:10;padding:12px 0 10px;background:linear-gradient(var(--bg) 78%,rgba(10,12,10,0))}
+.search{display:flex;gap:10px;flex-wrap:wrap}
+.search .field{--c:12px;flex:1;min-width:220px}
+.search .field .in{display:flex;align-items:center;padding:0 16px;gap:12px}
+.search .field span{color:var(--g);font-weight:700}
+.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font:inherit;font-size:15px;padding:13px 0;letter-spacing:.03em}
+.search input::placeholder{color:var(--faint)}
+.search kbd{font:inherit;font-size:11px;color:var(--faint);border:1px solid var(--g-dim);padding:0 7px}
+.toggle{font:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--panel);border:1.5px solid var(--g-dim);padding:0 15px;cursor:pointer;min-height:48px;transition:all .15s}
+.toggle:hover{border-color:var(--g);color:var(--text)}
+.toggle[aria-pressed="true"]{color:var(--bg);background:var(--g);border-color:var(--g);font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{font:inherit;font-size:12px;letter-spacing:.04em;color:var(--muted);background:rgba(10,12,10,.7);border:1px solid var(--g-dim);padding:6px 12px;cursor:pointer;white-space:nowrap;transition:all .15s}
+.chip:hover{color:var(--text);border-color:var(--g)}
+.chip[aria-pressed="true"]{color:var(--bg);background:var(--g);border-color:var(--g);font-weight:700}
+.chip em{font-style:normal;opacity:.55;margin-left:6px}
+
+/* ---------- разделы ---------- */
+.section{margin:46px 0 10px;scroll-margin-top:190px}
+.section .label{font-size:12px;margin-bottom:10px}
+.section h2{font-family:var(--cond);font-weight:700;font-size:clamp(30px,4.4vw,46px);line-height:1.02;text-transform:uppercase;letter-spacing:.01em;margin-bottom:20px}
+.section h2 .c{font-family:var(--mono);font-weight:400;font-size:13px;color:var(--g);letter-spacing:.1em;margin-left:14px;vertical-align:middle;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:14px}
+
+/* ---------- карточка ---------- */
+.card-wrap{position:relative}
+.card{--c:14px;display:block;height:100%;transition:transform .18s,background .18s,filter .18s}
+.card .in{padding:16px 18px 14px;display:flex;flex-direction:column;height:100%;transition:background .18s}
+.card .top-line{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.14em;color:var(--g);text-transform:uppercase;padding-right:28px}
+.card .top-line .num{opacity:.75}
+.card .top-line .dom{color:var(--faint);letter-spacing:.06em;text-transform:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .name{font-family:var(--cond);font-weight:600;font-size:21px;line-height:1.15;text-transform:uppercase;letter-spacing:.015em;margin:8px 0 10px}
+.card .name::after{content:"";display:inline-block;width:.24em;height:.8em;background:var(--g);margin-left:.18em;vertical-align:-.04em;opacity:0}
+.card .rule{height:1px;background:var(--g-dim);margin-bottom:10px}
+.card .desc{font-size:13px;color:var(--text);opacity:.82;flex:1;letter-spacing:.02em}
+.card .meta{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.st{color:var(--g);display:flex;align-items:center;gap:7px;margin-right:auto}
+.st::before{content:"";width:7px;height:7px;background:var(--g);box-shadow:0 0 7px var(--g)}
+.st.off{color:var(--red)} .st.off::before{background:var(--red);box-shadow:0 0 7px var(--red)}
+.tag{border:1px solid var(--g-dim);color:var(--muted);padding:1px 7px;font-size:10.5px;letter-spacing:.1em}
+.tag.new{background:var(--g);color:var(--bg);border-color:var(--g);font-weight:700}
+.card .go{color:var(--g);font-weight:700;transform:translateX(-4px);opacity:0;transition:all .18s}
+.card:hover{transform:translateY(-3px);background:var(--g);filter:drop-shadow(0 6px 18px rgba(166,227,160,.12))}
+.card:hover .in{background:var(--panel-hi)}
+.card:hover .name::after{opacity:1;animation:blink 1.15s steps(1) infinite}
+.card:hover .go{opacity:1;transform:none}
+.star{position:absolute;top:13px;right:16px;background:none;border:0;color:var(--faint);font-size:17px;cursor:pointer;line-height:1;z-index:2;padding:3px;transition:color .15s,transform .15s}
+.star:hover{color:var(--text);transform:scale(1.15)}
+.star.on{color:var(--g)}
+.empty{padding:60px 0;text-align:center;color:var(--muted)}
+
+/* ---------- CTA + подвал ---------- */
+.cta{margin:64px 0 34px}
+.cta>.in{padding:52px 60px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:28px}
+.cta h3{font-family:var(--head);font-weight:400;font-size:clamp(30px,4.4vw,52px);line-height:1.02;margin:18px 0 18px}
+.cta .prompt{font-size:14px;color:var(--muted)}
+footer{padding:22px 0 44px;color:var(--faint);font-size:12px;letter-spacing:.04em;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px dashed var(--g-faint)}
+footer a{color:var(--muted)} footer a:hover{color:var(--g)}
+
+@media (max-width:860px){
+  .nav{display:none}
+  .cta>.in{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .sysbar .r{display:none}
+  .hero>.in{padding:44px 24px 40px}
+  .ticks>i:nth-child(1),.ticks>i:nth-child(3){left:20px}.ticks>i:nth-child(2),.ticks>i:nth-child(4){right:20px}
+  .ticks>i:nth-child(1),.ticks>i:nth-child(2){top:18px}.ticks>i:nth-child(3),.ticks>i:nth-child(4){bottom:18px}
+  .deco{display:none}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .logo small{display:none}
+  .top .btn{padding:10px 13px;font-size:11px}
+  .cta>.in{padding:40px 24px}
+  .search kbd{display:none}
+  .toolbar{position:static;padding-top:4px}
+  .search .field{flex-basis:100%}
+  .toggle{flex:1;min-height:42px}
+  .pill .in{font-size:18px;padding:10px 18px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;margin-right:-16px}
+  .chips::-webkit-scrollbar{display:none}
+}
+@media (prefers-reduced-motion:reduce){.bar,.blk,.sysbar .live::before,.card:hover .name::after{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="sysbar">
+    <span class="live">SYSTEM ONLINE · <b id="sb-on">0/0</b></span>
+    <span class="r">LAST CHECK · <b id="sb-date">—</b></span>
+  </div>
+
+  <header class="top">
+    <a class="logo" href="#"><span>ruc<b>0</b>der</span><small>BY SYNDICATE</small></a>
+    <nav class="nav"><a href="#catalog">Каталог</a><a href="#cat-antiscam">Антискам</a><a href="#suggest">Предложить</a></nav>
+    <a class="btn shape-all" data-tg target="_blank" rel="noopener">› Telegram</a>
+  </header>
+
+  <section class="hero frame shape-all">
+    <div class="in ticks">
+      <i></i><i></i><i></i><i></i>
+      <div class="label">SYNDICATE TEAM</div>
+      <h1>RUC<span class="o">0</span>DER<span class="bar"></span></h1>
+      <div class="sub">by <b>SYNDICATE</b> · каталог ресурсов</div>
+      <div class="quote">Проверенные ссылки для тех, кто в теме: хакинг и CTF, OSINT, анонимность, утечки и защита от мошенников. Всё в одном месте и всё легально.</div>
+      <div class="pill frame shape-all"><div class="in"><span id="p-total">0</span> ресурсов<em>•</em><span id="p-cats">0</span> разделов</div></div>
+      <div class="actions">
+        <a class="btn shape-all" href="#catalog">› Открыть каталог</a>
+        <a class="btn-o shape-all" data-tg target="_blank" rel="noopener"><span>Канал SYNDICATE</span></a>
+      </div>
+      <div class="deco" aria-hidden="true"><i></i><i class="f"></i>
+        <svg viewBox="0 0 24 24"><path d="M7 4l10 8-10 8" fill="none" stroke="#a6e3a0" stroke-width="2.5"/></svg></div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat frame dim shape-2"><div class="in"><div class="k">Ресурсов</div><div class="rule"></div><div class="n" id="s-total">0</div></div></div>
+    <div class="stat frame dim shape-2"><div class="in"><div class="k">Онлайн</div><div class="rule"></div><div class="n" id="s-on" style="color:var(--g)">0</div></div></div>
+    <div class="stat frame dim shape-2"><div class="in"><div class="k">Разделов</div><div class="rule"></div><div class="n" id="s-cats">0</div></div></div>
+    <div class="stat frame dim shape-2"><div class="in"><div class="k">Проверено</div><div class="rule"></div><div class="n sm" id="s-date">—</div></div></div>
+  </section>
+
+  <div class="toolbar" id="catalog">
+    <div class="search">
+      <div class="field frame dim shape-2"><div class="in"><span>›</span><input id="q" type="search" placeholder="поиск: osint, vpn, ctf, утечки…" autocomplete="off"><kbd>/</kbd></div></div>
+      <button class="toggle" id="t-online" aria-pressed="false">● Онлайн</button>
+      <button class="toggle" id="t-ru" aria-pressed="false">RU</button>
+      <button class="toggle" id="t-fav" aria-pressed="false">★ <span id="fav-n">0</span></button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <main id="list"></main>
+
+  <section class="cta frame shape-all" id="suggest">
+    <div class="in ticks">
+      <i></i><i></i><i></i><i></i>
+      <div>
+        <div class="label">SYNDICATE TEAM</div>
+        <h3>Знаешь годный ресурс?<span class="bar"></span></h3>
+        <div class="prompt">Пиши в канал. Если ресурс полезный и легальный, добавим<span class="blk"></span></div>
+      </div>
+      <a class="btn shape-all" data-tg target="_blank" rel="noopener">› Подписаться</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="yr"></span> ruc0der by SYNDICATE TEAM</span>
+    <span>Только легальные ресурсы для обучения и защиты. За содержимое внешних сайтов мы не отвечаем.</span>
+    <a data-tg target="_blank" rel="noopener">t.me/ru_syndicate</a>
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+/* ===== настройки ===== */
+const TG_URL = "https://t.me/ru_syndicate";   // ссылка на канал
+const NEW_DAYS = 14;                          // сколько дней ресурс помечен «NEW»
+const LAUNCH = "2026-12-03";                  // ресурсы со дня запуска не считаются новыми
+
+const D = window.RUC_DATA || {categories: [], links: []};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+document.querySelectorAll("[data-tg]").forEach(a => a.href = TG_URL);
+$("#yr").textContent = new Date().getFullYear();
+
+/* закладки — хранятся в браузере посетителя */
+let favs = new Set();
+try { favs = new Set(JSON.parse(localStorage.getItem("ruc_favs") || "[]")); } catch (e) {}
+const saveFavs = () => { try { localStorage.setItem("ruc_favs", JSON.stringify([...favs])); } catch (e) {} };
+
+const state = {q: "", cat: "all", online: false, ru: false, fav: false};
+const catName = Object.fromEntries(D.categories.map(c => [c.id, c.name]));
+const isNew = l => l.added && l.added > LAUNCH && (Date.now() - new Date(l.added)) / 864e5 <= NEW_DAYS;
+const domain = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } };
+const pad = n => String(n).padStart(2, "0");
+
+/* статистика */
+const online = D.links.filter(l => l.online !== false).length;
+function countUp(el, to){ let n = 0; const step = Math.max(1, Math.round(to / 30));
+  const t = setInterval(() => { n = Math.min(to, n + step); el.textContent = n; if (n >= to) clearInterval(t); }, 25); }
+countUp($("#s-total"), D.links.length); countUp($("#s-on"), online); countUp($("#s-cats"), D.categories.length);
+countUp($("#p-total"), D.links.length); countUp($("#p-cats"), D.categories.length);
+$("#s-date").textContent = D.checked || "—";
+$("#sb-on").textContent = online + "/" + D.links.length;
+$("#sb-date").textContent = D.checked || "—";
+
+function match(l, ignoreCat){
+  if (!ignoreCat && state.cat !== "all" && l.cat !== state.cat) return false;
+  if (state.online && l.online === false) return false;
+  if (state.ru && l.lang !== "RU") return false;
+  if (state.fav && !favs.has(l.url)) return false;
+  if (state.q){
+    const hay = (l.name + " " + l.desc + " " + l.url + " " + (catName[l.cat] || "")).toLowerCase();
+    if (!state.q.split(/\s+/).every(w => hay.includes(w))) return false;
+  }
+  return true;
+}
+
+function renderChips(){
+  const base = D.links.filter(l => match(l, true));
+  const cnt = id => base.filter(l => id === "all" || l.cat === id).length;
+  $("#chips").innerHTML = [{id:"all", name:"Все"}, ...D.categories].map(c =>
+    `<button class="chip" data-cat="${c.id}" aria-pressed="${state.cat === c.id}">${esc(c.name)}<em>${cnt(c.id)}</em></button>`).join("");
+}
+
+function card(l, i){
+  const off = l.online === false, fav = favs.has(l.url);
+  return `<div class="card-wrap">
+    <a class="card frame dim shape-2" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">
+      <div class="in">
+        <div class="top-line"><span class="num">${pad(i + 1)}</span><span class="dom">${esc(domain(l.url))}</span></div>
+        <div class="name">${esc(l.name)}</div>
+        <div class="rule"></div>
+        <div class="desc">${esc(l.desc)}</div>
+        <div class="meta">
+          <span class="st${off ? " off" : ""}">${off ? "offline" : "online"}</span>
+          ${isNew(l) ? '<span class="tag new">NEW</span>' : ""}
+          <span class="tag">${esc(l.lang || "EN")}</span>
+          <span class="go">›</span>
+        </div>
+      </div>
+    </a>
+    <button class="star${fav ? " on" : ""}" data-url="${esc(l.url)}" title="В закладки" aria-label="В закладки">${fav ? "★" : "☆"}</button>
+  </div>`;
+}
+
+function render(){
+  renderChips();
+  $("#fav-n").textContent = favs.size;
+  const items = D.links.filter(l => match(l));
+  if (!items.length){
+    $("#list").innerHTML = `<div class="empty"><span class="prompt">ничего не найдено</span><span class="blk"></span><br><br>${state.fav ? "Нажми ☆ на карточке, чтобы добавить в закладки." : "Попробуй другой запрос."}</div>`;
+    return;
+  }
+  let n = 0;
+  $("#list").innerHTML = D.categories.map((c, ci) => {
+    const ls = items.filter(l => l.cat === c.id);
+    if (!ls.length) return "";
+    return `<section class="section" id="cat-${c.id}">
+      <div class="label short">Раздел ${pad(ci + 1)}</div>
+      <h2>${esc(c.name)}<span class="c">[${pad(ls.length)}]</span></h2>
+      <div class="grid">${ls.map(l => card(l, n++)).join("")}</div></section>`;
+  }).join("");
+}
+
+/* события */
+$("#q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); render(); });
+$("#chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  state.cat = b.dataset.cat; render();
+  $("#catalog").scrollIntoView({behavior: "smooth"});
+});
+[["#t-online","online"],["#t-ru","ru"],["#t-fav","fav"]].forEach(([id, key]) =>
+  $(id).addEventListener("click", e => { state[key] = !state[key]; e.currentTarget.setAttribute("aria-pressed", state[key]); render(); }));
+$("#list").addEventListener("click", e => {
+  const s = e.target.closest(".star"); if (!s) return;
+  e.preventDefault();
+  const u = s.dataset.url; favs.has(u) ? favs.delete(u) : favs.add(u);
+  saveFavs(); render();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== $("#q")) { e.preventDefault(); $("#q").focus(); }
+});
+
+render();
+</script>
+</body>
+</html>
