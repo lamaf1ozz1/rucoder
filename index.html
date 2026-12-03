@@ -276,7 +276,7 @@ const TG_URL = "https://t.me/ru_syndicate";   // ссылка на канал
 const NEW_DAYS = 14;                          // сколько дней ресурс помечен «NEW»
 const LAUNCH = "2026-12-03";                  // ресурсы со дня запуска не считаются новыми
 
-const D = window.RUC_DATA || {categories: [], links: []};
+let D = window.RUC_DATA || {categories: [], links: []};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -289,11 +289,29 @@ try { favs = new Set(JSON.parse(localStorage.getItem("ruc_favs") || "[]")); } ca
 const saveFavs = () => { try { localStorage.setItem("ruc_favs", JSON.stringify([...favs])); } catch (e) {} };
 
 const state = {q: "", cat: "all", online: false, ru: false, fav: false};
-const catName = Object.fromEntries(D.categories.map(c => [c.id, c.name]));
 const isNew = l => l.added && l.added > LAUNCH && (Date.now() - new Date(l.added)) / 864e5 <= NEW_DAYS;
 const domain = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } };
 const pad = n => String(n).padStart(2, "0");
 
+/* на сайте берём свежий links.json (правки видны сразу), статусы — из data.js */
+async function loadFresh(){
+  try {
+    const r = await fetch("links.json?v=" + Date.now(), {cache: "no-store"});
+    if (!r.ok) return;
+    const fresh = await r.json();
+    const status = Object.fromEntries((D.links || []).map(l => [l.url, l]));
+    fresh.links.forEach(l => {
+      const old = status[l.url];
+      if (old) { l.online = old.online; l.added = l.added || old.added; }
+      else { l.added = l.added || new Date().toISOString().slice(0, 10); }
+    });
+    D = {...fresh, checked: D.checked};
+  } catch (e) { /* открыто как файл — используем data.js */ }
+}
+
+function init(){
+const catName = Object.fromEntries(D.categories.map(c => [c.id, c.name]));
+window.catName = catName;
 /* статистика */
 const online = D.links.filter(l => l.online !== false).length;
 function countUp(el, to){ let n = 0; const step = Math.max(1, Math.round(to / 30));
@@ -303,6 +321,8 @@ countUp($("#p-total"), D.links.length); countUp($("#p-cats"), D.categories.lengt
 $("#s-date").textContent = D.checked || "—";
 $("#sb-on").textContent = online + "/" + D.links.length;
 $("#sb-date").textContent = D.checked || "—";
+render();
+}
 
 function match(l, ignoreCat){
   if (!ignoreCat && state.cat !== "all" && l.cat !== state.cat) return false;
@@ -310,7 +330,7 @@ function match(l, ignoreCat){
   if (state.ru && l.lang !== "RU") return false;
   if (state.fav && !favs.has(l.url)) return false;
   if (state.q){
-    const hay = (l.name + " " + l.desc + " " + l.url + " " + (catName[l.cat] || "")).toLowerCase();
+    const hay = (l.name + " " + l.desc + " " + l.url + " " + (window.catName[l.cat] || "")).toLowerCase();
     if (!state.q.split(/\s+/).every(w => hay.includes(w))) return false;
   }
   return true;
@@ -382,7 +402,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "/" && document.activeElement !== $("#q")) { e.preventDefault(); $("#q").focus(); }
 });
 
-render();
+loadFresh().then(init);
 </script>
 </body>
 </html>
